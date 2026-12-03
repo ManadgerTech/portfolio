@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>
+var WA_NUMBER = "212600000000";
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطعم دار النخيل (نموذج) - المطبخ المغربي</title>
+<style>
+:root {
+  --sky: #2b9de2; --sky-hover: #1d86c6; --sky-soft: #e4f2fc; --sky-deep: #1a6fa8;
+  --ink: #0d2231; --ink-on-sky: #06202f; --muted: #41586b;
+  --bg: #f4f9fd; --surface: #ffffff; --line: #d3e4f1;
+  --font: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.85; }
+h1, h2, h3, h4 { line-height: 1.35; margin: 0; font-weight: 800; }
+p { margin: 0; }
+a { color: var(--sky-deep); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { width: min(100% - 40px, 1140px); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.skip { position: absolute; inset-inline-start: 12px; top: -80px; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 10; }
+.skip:focus { top: 12px; }
+.sample { background: var(--ink); color: #fff; font-size: .95rem; padding: 10px 0; text-align: center; }
+.site-head { background: var(--surface); border-bottom: 1px solid var(--line); }
+.head-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding-block: 14px; }
+.brand { font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: .95rem; }
+.nav a:hover { border-color: var(--sky-deep); }
+.hero { background: var(--sky); color: var(--ink-on-sky); padding-block: 64px 76px; }
+.eyebrow { display: inline-block; font-size: .95rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; background: rgba(6, 32, 47, .12); margin-bottom: 20px; }
+.hero h1 { font-size: clamp(2.1rem, 1.5rem + 3.2vw, 3.6rem); max-width: 16em; }
+.lead { font-size: 1.15rem; max-width: 34em; margin-top: 18px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border: 2px solid transparent; border-radius: 12px; font: inherit; font-weight: 700; text-decoration: none; text-align: center; cursor: pointer; }
+.btn-dark { background: var(--ink-on-sky); color: #fff; }
+.btn-dark:hover { background: #0b2f45; }
+.btn-outline { border-color: var(--ink-on-sky); color: var(--ink-on-sky); }
+.btn-outline:hover { background: rgba(6, 32, 47, .08); }
+.btn-sky { background: var(--sky); color: var(--ink-on-sky); }
+.btn-sky:hover { background: var(--sky-hover); }
+.btn-block { width: 100%; }
+
+.section { padding-block: 72px; }
+.section-head { margin-bottom: 40px; max-width: 40em; }
+.section-head h2, .about h2, .visit h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); }
+.kicker { color: var(--sky-deep); font-weight: 700; font-size: .95rem; margin-bottom: 8px; }
+.muted { color: var(--muted); margin-top: 10px; }
+.menu { background: var(--surface); }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 48px; }
+.menu-group h3 { font-size: 1.3rem; padding-bottom: 12px; border-bottom: 3px solid var(--sky); }
+.dish-list { list-style: none; margin: 0; padding: 0; }
+.dish-list li { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.dish-list li > div { min-width: 0; }
+.dish-list h4 { font-size: 1.05rem; }
+.dish-list p { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+.price { flex: none; font-weight: 800; white-space: nowrap; color: var(--sky-deep); }
+.menu-cta { margin-top: 48px; }
+.about { background: var(--bg); }
+.about-inner { display: grid; gap: 24px; }
+.about p { max-width: 38em; font-size: 1.1rem; }
+.about p + p { margin-top: 16px; }
+.about .pull { font-size: 1.45rem; font-weight: 800; color: var(--sky-deep); line-height: 1.5; margin-top: 24px; }
+@media (min-width: 900px) { .about-inner { grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; } }
+.visit { background: var(--sky-soft); }
+.visit-grid { display: grid; gap: 40px; }
+.hours-box { overflow-x: auto; background: var(--surface); border-radius: 16px; border: 1px solid var(--line); padding: 8px 24px 16px; }
+.hours { width: 100%; border-collapse: collapse; }
+.hours caption { text-align: start; font-weight: 800; font-size: 1.2rem; padding: 14px 0 6px; }
+.hours th, .hours td { padding: 14px 4px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.hours tr:last-child th, .hours tr:last-child td { border-bottom: 0; }
+.contact-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+.contact-card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.contact-list { margin: 0 0 24px; }
+.contact-list dt { color: var(--muted); font-size: .95rem; margin-top: 14px; }
+.contact-list dt:first-of-type { margin-top: 0; }
+.contact-list dd { margin: 2px 0 0; font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
+.fine { font-size: .9rem; color: var(--muted); margin-top: 12px; }
+@media (min-width: 900px) { .visit-grid { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; } .hero { padding-block: 96px 110px; } }
+.site-foot { background: var(--ink); color: #dcebf6; padding-block: 32px; font-size: .95rem; }
+.foot-inner { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+.foot-name { font-weight: 800; color: #fff; font-size: 1.1rem; }
+.site-foot a { color: #9fd4f5; } </style>
+
+</head>
+
+<body id="top">
+<div class="sample" role="note">هذه صفحة نموذج للعرض. الاسم والأطباق والأسعار والمواعيد وأرقام التواصل كلها تجريبية.</div>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">دار النخيل</a>
+    <nav class="nav" aria-label="التنقل في الصفحة">
+      <ul>
+        <li><a href="#menu">القائمة</a></li>
+        <li><a href="#about">عن المطعم</a></li>
+        <li><a href="#hours">المواعيد</a></li>
+        <li><a href="#contact">اتصل بنا</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">مطبخ مغربي عائلي</p>
+      <h1 id="hero-title">الطاجين والكسكس كما يُطبخان في البيت</h1>
+      <p class="lead">وصفات مغربية تقليدية، تُطبخ عند الطلب بتوابل مطحونة في مطبخنا. اختر من القائمة واطلب عبر واتساب في دقيقة.</p>
+      <div class="cta-row">
+        <a class="btn btn-dark" href="#contact" data-wa>اطلب عبر واتساب</a>
+        <a class="btn btn-outline" href="#menu">شاهد القائمة</a>
+      </div>
+    </div>
+  </section>
+  <section id="menu" class="section menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">الأطباق</p>
+        <h2 id="menu-title">قائمة الأطباق</h2>
+        <p class="muted">الأسعار بالدرهم. كل الأطباق والأسعار هنا تجريبية للنموذج.</p>
+      </header>
+      <div class="menu-grid">
+        <div class="menu-group">
+          <h3>الطواجن</h3>
+          <ul class="dish-list">
+            <li><div><h4>طاجين الكفتة بالبيض</h4><p>كفتة متبلة بالكمون والبقدونس مع الطماطم والبيض، ويقدم مع خبز بلدي.</p></div><span class="price">60 درهم</span></li>
+            <li><div><h4>دجاج بالزيتون والليمون المحفوظ</h4><p>دجاج بالزيتون الأخضر والليمون المحفوظ والزعفران.</p></div><span class="price">75 درهم</span></li>
+            <li><div><h4>لحم الضأن بالبرقوق واللوز</h4><p>لحم ضأن على نار هادئة مع البرقوق والبصل المكرمل واللوز المحمص.</p></div><span class="price">95 درهم</span></li>
+            <li><div><h4>طاجين الخضار</h4><p>زعلوك وخضار موسمية بالكمون، طبق نباتي.</p></div><span class="price">50 درهم</span></li>
+          </ul>
+        </div>
+        <div class="menu-group">
+          <h3>الكسكس والحساء</h3>
+          <ul class="dish-list">
+            <li><div><h4>كسكس بالسبعة خضار</h4><p>كسكس مطهو على البخار مع الكوسا والجزر والحمص واللفت ومرق الخضار.</p></div><span class="price">80 درهم</span></li>
+            <li><div><h4>حريرة مغربية</h4><p>حساء الطماطم والعدس والحمص بالكزبرة والكرفس.</p></div><span class="price">25 درهم</span></li>
+            <li><div><h4>بسطيلة بالدجاج واللوز</h4><p>ورق رقيق مقرمش بالدجاج والبيض واللوز والقرفة والسكر المغبّر.</p></div><span class="price">70 درهم</span></li>
+          </ul>
+        </div>
+        <div class="menu-group">
+          <h3>الحلويات والمشروبات</h3>
+          <ul class="dish-list">
+            <li><div><h4>شباكية بالعسل</h4><p>حلوى مقلية مغطاة بالعسل وحبات السمسم.</p></div><span class="price">30 درهم</span></li>
+            <li><div><h4>بغرير بالزبدة والعسل</h4><p>فطائر إسفنجية من السميد تقدم مع زبدة وعسل.</p></div><span class="price">35 درهم</span></li>
+            <li><div><h4>شاي بالنعناع</h4><p>شاي أخضر بالنعناع الطازج يقدم في كؤوس.</p></div><span class="price">15 درهم</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="menu-cta"><a class="btn btn-sky" href="#contact" data-wa>اطلب من القائمة عبر واتساب</a></div>
+    </div>
+  </section>
+
+  <section id="about" class="section about" aria-labelledby="about-title">
+    <div class="wrap about-inner">
+      <h2 id="about-title">عن المطعم</h2>
+      <div>
+        <p>دار النخيل مطعم عائلي صغير يقدم المطبخ المغربي اليومي: طواجين على نار هادئة، وكسكس بالخضار، وحلويات من وصفات الجدات.</p>
+        <p>نحضّر التوابل في البيت ونختار الخضار واللحم كل صباح، فيبقى الطعم كما يعرفه الزبون من الزيارة الأولى.</p>
+        <p class="pull">طعم البيت، بدون وصفة مكتوبة على الورق.</p>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="section visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <h2 id="visit-title" class="sr-only">المواعيد والتواصل</h2>
+      <div class="visit-grid">
+        <div id="hours">
+          <div class="hours-box">
+            <table class="hours">
+              <caption>ساعات العمل (مثال)</caption>
+              <tbody>
+                <tr><th scope="row">الاثنين إلى الخميس</th><td><span dir="ltr">12:00 – 23:00</span></td></tr>
+                <tr><th scope="row">الجمعة</th><td><span dir="ltr">13:00 – 23:30</span></td></tr>
+                <tr><th scope="row">السبت والأحد</th><td><span dir="ltr">12:00 – 00:00</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h3>تواصل معنا</h3>
+          <dl class="contact-list">
+            <dt>العنوان</dt>
+            <dd>[عنوان المطعم: الشارع والحي والمدينة]</dd>
+            <dt>الهاتف وواتساب</dt>
+            <dd><span dir="ltr" data-wa-number>+212 6 00 00 00 00</span></dd>
+            <dt>البريد الإلكتروني</dt>
+            <dd>[البريد الإلكتروني للمطعم]</dd>
+          </dl>
+          <a class="btn btn-sky btn-block" href="#contact" data-wa>اطلب عبر واتساب</a>
+          <p class="fine">تفتح رسالة جاهزة في واتساب، ويمكنك تعديلها قبل الإرسال.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-name">دار النخيل</p>
+    <p>صفحة نموذج للعرض. تصميم وتطوير Manadger Tech</p>
+    <a href="#top">العودة إلى الأعلى</a>
+  </div>
+</footer>
+<script>
+var WA_MESSAGE = "السلام عليكم، أود أن أطلب من قائمة مطعم دار النخيل:";
+(function () {
+  var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(WA_MESSAGE);
+  document.querySelectorAll("[data-wa]").forEach(function (a) { a.setAttribute("href", url); });
+  document.querySelectorAll("[data-wa-number]").forEach(function (el) { el.textContent = "+" + WA_NUMBER; });
+})();
+</script>
+</body>
+</html>
