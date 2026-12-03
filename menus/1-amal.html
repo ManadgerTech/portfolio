@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قائمة الطعام</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f8fc;color:#1a2a36;padding-bottom:84px}
+header{background:#2b9de2;color:#0b2233;padding:18px 12px;text-align:center;font-weight:bold;font-size:20px}
+main{padding:8px 12px;max-width:640px;margin:0 auto}
+h2{background:#d6ecfb;color:#0b2233;margin:18px 0 8px;padding:8px 12px;border-radius:8px;font-size:18px}
+.item,.row{background:#fff;border-radius:10px;padding:12px;margin-bottom:8px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.info{flex:1;min-width:0}
+.name{font-weight:bold}
+.desc{font-size:13px;color:#556}
+.price{color:#0b5a8a;font-weight:bold;margin-top:4px}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px}
+.add{background:#2b9de2;color:#0b2233;width:44px;height:44px;font-size:26px;font-weight:bold;flex:none}
+.ctl{display:flex;align-items:center;gap:6px;flex:none}
+.sm{background:#2b9de2;color:#0b2233;width:34px;height:34px;font-size:20px;font-weight:bold}
+.q{min-width:26px;text-align:center;font-weight:bold}
+.lt{font-weight:bold;min-width:70px;text-align:left}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#2b9de2;color:#0b2233;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:bold;font-size:16px;box-shadow:0 -2px 8px rgba(0,0,0,.15);width:100%}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{background:#f4f8fc;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 12px 18px}
+.sheet h3{margin:4px 0 10px;color:#0b2233;font-size:19px}
+.total{background:#2b9de2;color:#0b2233;border-radius:10px;padding:12px;font-weight:bold;display:flex;justify-content:space-between;margin:12px 0}
+.wa{background:#25d366;color:#fff;width:100%;padding:14px;font-size:17px;font-weight:bold}
+.wa:disabled{background:#b8c4cc;color:#4a5a66}
+.hint{font-size:13px;color:#556;text-align:center;margin:6px 0 0}
+.close{background:#fff;color:#0b2233;width:100%;padding:10px;margin-top:8px;border:1px solid #2b9de2}
+.empty{text-align:center;color:#556;background:#fff;padding:16px;border-radius:10px}
+/* النادل الذكي */
+.wbtn{position:fixed;bottom:96px;left:14px;background:#0b5a8a;color:#fff;padding:12px 18px;font-size:16px;font-weight:bold;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:6}
+.woverlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:7}
+.wsheet{background:#f4f8fc;width:100%;max-width:640px;height:76vh;display:flex;flex-direction:column;border-radius:16px 16px 0 0;overflow:hidden}
+.wsheet h3{margin:0;padding:12px;background:#2b9de2;color:#0b2233;font-size:18px}
+.wlog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.wmsg{max-width:85%;padding:10px 12px;border-radius:12px;line-height:1.5;font-size:15px;white-space:pre-wrap}
+.wmsg.bot{background:#fff;align-self:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.wmsg.me{background:#2b9de2;color:#0b2233;align-self:flex-end}
+.wmsg.busy{background:#fdeaea;color:#7a1f1f;align-self:flex-start}
+.wadded{font-size:13px;color:#0b5a8a;background:#d6ecfb;border-radius:8px;padding:6px 10px;align-self:flex-start}
+.wtyping{font-size:13px;color:#556;align-self:flex-start;font-style:italic}
+.wform{display:flex;gap:8px;padding:10px;border-top:1px solid #d6ecfb;background:#fff}
+.wform input{flex:1;font:inherit;padding:12px;border:1px solid #b8d8ef;border-radius:10px;min-width:0}
+.wform button{background:#2b9de2;color:#0b2233;padding:12px 18px;font-weight:bold}
+.wclose{background:#fff;color:#0b2233;width:100%;padding:10px;border:0;border-top:1px solid #d6ecfb}
+footer{text-align:center;font-size:13px;color:#556;padding:16px}
+</style>
+</head>
+<body>
+<script>
+// رقم واتساب للمطعم: بالأرقام الدولية بدون + ومن دون مسافات (مثال المغرب: 212 ثم الرقم بدون الصفر الأول)
+var WA_NUMBER = "212600000000";
+// اسم المطعم والعملة (بيانات تجريبية للنموذج، غيّرها لكل مطعم)
+var RESTAURANT = "مطعم النموذج";
+var CURRENCY = "درهم";
+// قائمة الطعام (بيانات تجريبية للنموذج): الأقسام ثم الأطباق. الاسم والوصف (اختياري) والسعر بالدرهم كرقم
+var MENU = [
+  { name: "المقبلات", items: [
+    { name: "سلطة مغربية", desc: "طماطم وخيار وبصل وكزبرة", price: 25 },
+    { name: "زعلوك بالباذنجان", desc: "باذنجان مشوي مع الثوم والكمون", price: 30 },
+    { name: "بسطيلة بالدجاج", desc: "عجين رقيق مع اللوز والقرفة", price: 60 }
+  ] },
+  { name: "الأطباق الرئيسية", items: [
+    { name: "طاجين الدجاج بالزيتون", desc: "مع الليمون المحفوظ وخبز تقليدي", price: 85 },
+{ name: "كفتة بالبيض", desc: "كفتة مشوية في صلصة الطماطم", price: 70 },
+{ name: "كسكس بالخضر", desc: "خضر موسمية مع لبن", price: 75 }
+] },
+{ name: "المشروبات", items: [
+{ name: "شاي بالنعناع", price: 15 },
+{ name: "عصير برتقال طازج", price: 20 }
+] }
+];
+
+var cart = {};
+
+function esc(s) {
+return String(s).replace(/[&<>"']/g, function (c) {
+return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+});
+}
+function money(n) { return (Math.round(n * 100) / 100) + " " + CURRENCY; }
+function lines() {
+var out = [];
+MENU.forEach(function (sec, si) {
+sec.items.forEach(function (it, ii) {
+var k = si + "-" + ii;
+if (cart[k] > 0) out.push({ key: k, name: it.name, price: it.price, qty: cart[k] });
+});
+});
+return out;
+}
+function totals() {
+var count = 0, total = 0;
+lines().forEach(function (l) { count += l.qty; total += l.qty * l.price; });
+return { count: count, total: Math.round(total * 100) / 100 };
+}
+function chg(k, d) {
+cart[k] = Math.max(0, (cart[k] || 0) + d);
+if (!cart[k]) delete cart[k];
+render();
+}
+function buildMessage() {
+var msg = "طلب جديد من " + RESTAURANT + "\n";
+lines().forEach(function (l) {
+msg += "- " + l.name + ": " + l.qty + " × " + money(l.price) + " = " + money(l.qty * l.price) + "\n";
+});
+return msg + "المجموع: " + money(totals().total);
+}
+function waUrl() {
+return "https://wa.me/" + String(WA_NUMBER).replace(/\D/g, "") + "?text=" + encodeURIComponent(buildMessage());
+}
+function renderMenu() {
+var h = "";
+MENU.forEach(function (sec, si) {
+h += "<h2>" + esc(sec.name) + "</h2>";
+sec.items.forEach(function (it, ii) {
+var k = si + "-" + ii, q = cart[k] || 0;
+h += '<div class="item"><div class="info"><div class="name">' + esc(it.name) + "</div>" +
+(it.desc ? '<div class="desc">' + esc(it.desc) + "</div>" : "") +
+'<div class="price">' + money(it.price) + '</div></div><div class="ctl">' +
+(q ? '<span class="q">' + q + "</span>" : "") +
+'<button class="add" onclick="chg(\'' + k + '\',1)" aria-label="أضف">+</button></div></div>';
+});
+});
+document.getElementById("menu").innerHTML = h;
+}
+function renderBar() {
+var t = totals();
+document.getElementById("barCount").textContent = "السلة: " + t.count + " طبق";
+document.getElementById("barTotal").textContent = money(t.total);
+}
+function renderCart() {
+var L = lines(), t = totals(), h = "";
+L.forEach(function (l) {
+h += '<div class="row"><div class="info"><div class="name">' + esc(l.name) + '</div><div class="desc">' +
+money(l.price) + " للواحد</div></div>" +
+'<div class="ctl"><button class="sm" onclick="chg(\'' + l.key + '\',-1)" aria-label="أنقص">−</button>' +
+'<span class="q">' + l.qty + '</span><button class="sm" onclick="chg(\'' + l.key + '\',1)" aria-label="زد">+</button></div>' +
+'<div class="lt">' + money(l.qty * l.price) + "</div></div>";
+});
+document.getElementById("lines").innerHTML = L.length ? h : '<div class="empty">السلة فارغة. أضف أطباقا من القائمة.</div>';
+document.getElementById("grandTotal").textContent = money(t.total);
+document.getElementById("sendBtn").disabled = !t.count;
+document.getElementById("hint").textContent = t.count ? "" : "أضف أطباقا إلى السلة أولا";
+}
+function render() { renderMenu(); renderBar(); renderCart(); }
+function openCart(open) { document.getElementById("overlay").style.display = open ? "flex" : "none"; }
+function sendOrder() {
+if (!totals().count) return;
+window.open(waUrl(), "_blank");
+}
+/* النادل الذكي: يجيب عن أسئلة الزبون ويضيف للسلة عند الطلب */
+var WAITER_URL = (typeof window !== "undefined" && window.WAITER_WORKER_URL) || "https://nadal-waiter.manadgertech.workers.dev/ask";
+var WAITER_RID = (typeof window !== "undefined" && window.WAITER_RID) || "amal";
+var WAITER_BUSY = "النادل مشغول حاليا، عاود المحاولة بعد شوية أو اسأل النادل في المطعم.";
+var wHistory = [];
+function wOpen(open) { document.getElementById("woverlay").style.display = open ? "flex" : "none"; }
+function wMsg(text, cls) {
+var d = document.createElement("div");
+d.className = "wmsg " + cls;
+d.textContent = text;
+document.getElementById("wlog").appendChild(d);
+var note = document.getElementById("wlog");
+note.scrollTop = note.scrollHeight;
+return d;
+}
+function wNote(text) {
+var d = document.createElement("div");
+d.className = "wadded";
+d.textContent = text;
+document.getElementById("wlog").appendChild(d);
+var note = document.getElementById("wlog");
+note.scrollTop = note.scrollHeight;
+}
+function wItemName(id) {
+var mm = /^(\d+)-(\d+)$/.exec(String(id));
+if (!mm) return null;
+var sec = MENU[+mm[1]], it = sec && sec.items[+mm[2]];
+return it ? it.name : null;
+}
+async function wAsk() {
+var inp = document.getElementById("winput");
+var q = inp.value.trim();
+if (!q) return;
+inp.value = "";
+wMsg(q, "me");
+var typing = document.createElement("div");
+typing.className = "wtyping";
+typing.textContent = "النادل كيكتب...";
+document.getElementById("wlog").appendChild(typing);
+try {
+var r = await fetch(WAITER_URL, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ rid: WAITER_RID, q: q, history: wHistory.slice(-8) })
+});
+var data = await r.json();
+typing.remove();
+if (!data || !data.ok || data.fallback || !data.reply) { wMsg(WAITER_BUSY, "busy"); return; }
+wMsg(data.reply, "bot");
+wHistory.push({ role: "user", content: q }, { role: "assistant", content: data.reply });
+if (wHistory.length > 12) wHistory = wHistory.slice(-12);
+var names = [];
+(data.add || []).forEach(function (a) {
+var name = wItemName(a && a.id);
+var qty = Math.max(1, Math.min(10, parseInt(a && a.qty, 10) || 1));
+if (!name) return;
+chg(a.id, qty);
+names.push(qty + " × " + name);
+});
+if (names.length) wNote("أضفت للسلة: " + names.join("، "));
+} catch (e) {
+typing.remove();
+wMsg(WAITER_BUSY, "busy");
+}
+}
+</script>
+
+<header id="top"></header>
+<main>
+  <div id="menu"></div>
+</main>
+<div class="bar" role="button" tabindex="0" onclick="openCart(true)">
+  <span id="barCount"></span>
+  <span id="barTotal"></span>
+</div>
+<div class="overlay" id="overlay" onclick="if(event.target===this)openCart(false)">
+  <div class="sheet">
+    <h3>سلتك</h3>
+    <div id="lines"></div>
+    <div class="total"><span>المجموع</span><span id="grandTotal"></span></div>
+    <button class="wa" id="sendBtn" onclick="sendOrder()">أرسل الطلب عبر واتساب</button>
+    <div class="hint" id="hint"></div>
+    <button class="close" onclick="openCart(false)">رجوع للقائمة</button>
+  </div>
+</div>
+<button class="wbtn" id="wopen" type="button">اسأل النادل</button>
+<div class="woverlay" id="woverlay">
+  <div class="wsheet" role="dialog" aria-label="اسأل النادل">
+    <h3>اسأل النادل</h3>
+    <div class="wlog" id="wlog"></div>
+    <form class="wform" id="wform">
+      <input id="winput" type="text" placeholder="كتب سؤالك هنا..." autocomplete="off" maxlength="300">
+      <button type="submit">أرسل</button>
+    </form>
+    <button class="wclose" id="wclose" type="button">رجوع للقائمة</button>
+  </div>
+</div>
+<footer>تصميم وتطوير Manadger Tech</footer>
+<script>
+document.getElementById("top").textContent = RESTAURANT;
+render();
+document.getElementById("wopen").addEventListener("click", function () { wOpen(true); });
+document.getElementById("wclose").addEventListener("click", function () { wOpen(false); });
+document.getElementById("woverlay").addEventListener("click", function (e) { if (e.target === this) wOpen(false); });
+document.getElementById("wform").addEventListener("submit", function (e) { e.preventDefault(); wAsk(); });
+</script>
+</body>
+</html>
