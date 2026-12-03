@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم المطعم</title>
+<style>
+:root{--brand:#2b9de2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:#eef4f9;color:#1a2a36;padding-bottom:86px}
+header{background:var(--brand);color:#0b2233;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+header .ttl{font-weight:bold;font-size:18px;display:flex;align-items:center;gap:8px}
+header .ttl img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#fff}
+header a.vlink{color:#0b2233;font-weight:bold;font-size:14px;text-decoration:none;background:rgba(255,255,255,.55);padding:7px 12px;border-radius:8px;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:8px;margin:6px 0 14px}
+.tabs button{flex:1;padding:11px;font:inherit;font-weight:bold;font-size:15px;border:0;border-radius:10px;background:#fff;color:#0b5a8a;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tabs button.on{background:var(--brand);color:#0b2233}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h3{margin:0 0 10px;font-size:16px;color:#0b5a8a}
+label{display:block;font-size:13px;color:#556;margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;padding:10px;border:1px solid #b8d8ef;border-radius:9px;background:#fff}
+input[type=color]{padding:2px;height:40px}
+input[type=file]{display:none}
+button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:9px 14px}
+.pri{background:var(--brand);color:#0b2233;font-weight:bold}
+.danger{background:#fdeaea;color:#7a1f1f}
+.ghost{background:#eef4f9;color:#0b5a8a}
+.row2{display:flex;gap:8px}
+.row2>*{flex:1;min-width:0}
+.hint{font-size:12px;color:#778;margin-top:4px}
+.note{font-size:12.5px;color:#5a6a76;background:#e6f3fc;border-radius:9px;padding:9px 12px;margin-bottom:12px;line-height:1.7}
+/* الهوية */
+.idgrid{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.logobox{width:88px;height:88px;border-radius:50%;background:#e8f1f8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;border:2px dashed #b8d8ef}
+.logobox img{width:100%;height:100%;object-fit:cover}
+.logobox span{font-size:11px;color:#8899a6;text-align:center;padding:4px}
+.idfields{flex:1;min-width:220px}
+.uprow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+/* الأطباق */
+.sec{border:1px solid #d6ecfb;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.sechead{display:flex;gap:8px;align-items:center;background:#f0f8fe;padding:10px 12px}
+.sechead input{flex:1;font-weight:bold}
+.sechead .n{background:#d6ecfb;color:#0b5a8a;border-radius:999px;font-size:12px;font-weight:bold;padding:3px 10px;white-space:nowrap}
+.dish{display:flex;gap:10px;padding:12px;border-top:1px solid #eef4f9;align-items:flex-start}
+.ph{position:relative;width:72px;height:72px;border-radius:10px;background:#e8f1f8;flex:none;overflow:hidden;border:1px dashed #b8d8ef}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph button{position:absolute;inset-inline-end:3px;bottom:3px;background:rgba(11,34,51,.75);color:#fff;font-size:11px;padding:3px 8px;border-radius:6px}
+.ph .noph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:#9db8ca}
+.dfields{flex:1;min-width:0}
+.dfields .row2{margin-bottom:6px}
+.durl{display:flex;gap:6px;align-items:center}
+.durl input{font-size:12px;color:#556}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #d6e4ee;padding:12px 16px;display:flex;gap:10px;align-items:center;z-index:6;box-shadow:0 -2px 10px rgba(0,0,0,.06)}
+.bar .grow{flex:1}
+.bar .st{font-size:13px;color:#1c7a3d;font-weight:bold}
+.bar .st.err{color:#b3261e}
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#0b2233;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;display:none;z-index:9}
+footer{text-align:center;font-size:13px;color:#556;padding:16px}
+a{color:#0b5a8a}
+/* البوابة */
+.gatewrap{min-height:70vh;display:flex;align-items:center;justify-content:center}
+.gate{background:#fff;border-radius:16px;padding:28px 24px;max-width:340px;width:100%;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.10)}
+.gate .lg{width:56px;height:56px;border-radius:16px;background:var(--brand);color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.gate h3{margin:0 0 4px}
+.gate p{font-size:13px;color:#556;margin:0 0 14px}
+.gate input{text-align:center;font-size:22px;letter-spacing:8px;margin-bottom:12px}
+.gate .big{width:100%;padding:12px;font-size:16px}
+.gate .err{color:#b3261e;font-size:13px;min-height:18px;margin-top:8px}
+@media (max-width:520px){ .dish{flex-wrap:wrap} }
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl" id="hdrTtl">لوحة تحكم المطعم</div>
+  <a class="vlink" href="amal.html" target="_blank">معاينة صفحة المنيو ↗</a>
+</header>
+
+<main>
+  <!-- بوابة الدخول -->
+  <div class="gatewrap" id="gate">
+    <div class="gate">
+      <div class="lg">M</div>
+      <h3>لوحة تحكم المطعم</h3>
+      <p>أدخل رمز الدخول للمتابعة</p>
+      <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+      <button class="pri big" id="pinBtn">دخول</button>
+      <div class="err" id="pinErr"></div>
+      <p style="margin-top:10px">لوحة خاصة بالمطعم. في النسخة الحقيقية: حساب وكلمة مرور لكل مطعم.</p>
+    </div>
+  </div>
+
+  <!-- اللوحة -->
+  <div id="panel" style="display:none">
+    <div class="note">
+      كل تعديل تحفظه يظهر فورا في صفحة المنيو وفي إجابات النادل الذكي على هذا الجهاز. في النسخة النهائية تحفظ التغييرات على الخادم وتظهر لكل الزبائن.
+    </div>
+
+    <div class="tabs">
+      <button id="tabDishes" class="on">الأطباق والأقسام</button>
+      <button id="tabIdent">هوية المطعم</button>
+    </div>
+
+    <!-- تبويب الأطباق -->
+    <div id="viewDishes">
+      <div id="secs"></div>
+      <button class="ghost" id="addSec" style="width:100%;padding:12px">+ إضافة قسم جديد (أطباق، مشروبات، حلويات...)</button>
+    </div>
+
+    <!-- تبويب الهوية -->
+    <div id="viewIdent" style="display:none">
+      <div class="card">
+        <h3>الشعار والاسم</h3>
+        <div class="idgrid">
+          <div>
+            <div class="logobox" id="logoBox"><span>لا شعار</span></div>
+            <div class="uprow">
+              <button class="ghost" id="logoUp">رفع شعار</button>
+              <button class="danger" id="logoRm" style="display:none">إزالة</button>
+            </div>
+            <input type="file" id="logoFile" accept="image/*">
+          </div>
+          <div class="idfields">
+            <label>اسم المطعم</label><input id="fName">
+            <label>وصف قصير (يظهر تحت الاسم في صفحة المنيو)</label><input id="fDesc" placeholder="مثال: أطباق مغربية تقليدية منذ 1998">
+            <label>العنوان / المدينة (اختياري)</label><input id="fAddr" placeholder="مثال: شارع الحسن الثاني، مكناس">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>الطلبات والهوية البصرية</h3>
+        <label>رقم واتساب استقبال الطلبات (بالصيغة الدولية بدون +)</label>
+        <input id="fWa" dir="ltr" placeholder="2126XXXXXXXX">
+        <div class="row2">
+          <div><label>العملة</label><input id="fCur"></div>
+          <div><label>لون الهوية</label><input id="fBrand" type="color"></div>
+        </div>
+        <div class="hint">لون الهوية يغير لون الترويسة والأزرار في صفحة المنيو.</div>
+      </div>
+
+      <div class="card">
+        <h3>رمز الدخول</h3>
+        <label>الرمز الحالي</label>
+        <input id="pinOld" type="password" inputmode="numeric" dir="ltr" autocomplete="off">
+        <label>الرمز الجديد (4 إلى 8 أرقام)</label>
+        <input id="pinNew" type="password" inputmode="numeric" dir="ltr" autocomplete="off">
+        <label>تأكيد الرمز الجديد</label>
+        <input id="pinNew2" type="password" inputmode="numeric" dir="ltr" autocomplete="off">
+        <div class="err" id="pinChErr"></div>
+        <button class="pri" id="pinChBtn" style="margin-top:8px">تغيير الرمز</button>
+        <div class="hint">الرمز الافتراضي للديمو هو 1234. الرمز الجديد يحفظ على هذا الجهاز، وفي النسخة الحقيقية يحفظ على الخادم لكل مطعم.</div>
+      </div>
+
+      <div class="card">
+        <h3>إعادة تعيين</h3>
+        <button class="danger" id="resetBtn">استعادة المنيو والهوية الأصلية من الخادم</button>
+        <div class="hint">يمحو كل التعديلات المحلية على هذا الجهاز.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="bar" id="saveBar" style="display:none">
+  <div class="st" id="saveState"></div>
+  <div class="grow"></div>
+  <button class="pri" id="saveBtn" style="padding:12px 26px;font-size:16px">حفظ التعديلات</button>
+</div>
+<div class="toast" id="toast"></div>
+<input type="file" id="dishFile" accept="image/*">
+
+<footer>تصميم وتطوير Manadger Tech</footer>
+
+<script>
+var MENU_URL = "amal.json";
+var LS_MENU = "nadal:menu:amal", LS_ID = "nadal:identity:amal", LS_PIN = "nadal:pin:amal";
+function getPin(){ return localStorage.getItem(LS_PIN) || DEMO_PIN; }
+var DEMO_PIN = "1234";
+var data = null;   // {restaurant, currency, wa, menu:[{name, items:[{name,desc,price,img}]}]}
+var ident = null;  // {name, desc, addr, currency, brand, logo, wa}
+var dishTarget = null; // "si:ii" awaiting file pick
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast(msg, bad){
+  var t = $("toast"); t.textContent = msg; t.style.background = bad ? "#b3261e" : "#0b2233"; t.style.display = "block";
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.style.display = "none"; }, 2600);
+}
+
+/* تصغير الصور قبل الحفظ (حجم مناسب للتخزين المحلي) */
+function shrink(file, maxW, cb){
+  var rd = new FileReader();
+  rd.onload = function(){
+    var im = new Image();
+    im.onload = function(){
+      var w = im.width, h = im.height;
+      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+      var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+      cv.getContext("2d").drawImage(im, 0, 0, w, h);
+      cb(cv.toDataURL("image/jpeg", 0.82));
+    };
+    im.onerror = function(){ toast("تعذر قراءة الصورة", true); };
+    im.src = rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+
+async function loadAll(){
+  var base = null;
+  try { var r = await fetch(MENU_URL, { cache: "no-store" }); if (r.ok) base = await r.json(); } catch(e){}
+  if (!base) base = { restaurant: "مطعم النموذج", currency: "درهم", wa: "212670472999", menu: [] };
+  try { var ov = JSON.parse(localStorage.getItem(LS_MENU) || "null"); if (ov && Array.isArray(ov.menu) && ov.menu.length) base = ov; } catch(e){}
+  data = base;
+  try { ident = JSON.parse(localStorage.getItem(LS_ID) || "null") || {}; } catch(e){ ident = {}; }
+  $("fName").value = ident.name || data.restaurant || "";
+  $("fDesc").value = ident.desc || "";
+  $("fAddr").value = ident.addr || "";
+  $("fCur").value  = ident.currency || data.currency || "درهم";
+  $("fBrand").value = ident.brand || "#2b9de2";
+  $("fWa").value   = ident.wa || data.wa || "";
+  renderLogo();
+  renderSecs();
+  renderHdr();
+}
+
+function renderHdr(){
+  var nm = $("fName").value.trim() || "مطعم";
+  var h = "";
+  if (ident.logo) h += '<img src="' + ident.logo + '" alt="">';
+  h += "<span>لوحة تحكم " + esc(nm) + "</span>";
+  $("hdrTtl").innerHTML = h;
+}
+
+function renderLogo(){
+  var b = $("logoBox");
+  if (ident.logo) { b.innerHTML = '<img src="' + ident.logo + '" alt="الشعار">'; $("logoRm").style.display = ""; }
+  else { b.innerHTML = "<span>لا شعار</span>"; $("logoRm").style.display = "none"; }
+}
+
+function renderSecs(){
+  var h = "";
+  data.menu.forEach(function(sec, si){
+    h += '<div class="sec"><div class="sechead">' +
+         '<input value="' + esc(sec.name) + '" data-sec="' + si + '" class="secName" placeholder="اسم القسم">' +
+         '<span class="n">' + sec.items.length + ' أصناف</span>' +
+         '<button class="danger" data-delsec="' + si + '">حذف</button></div>';
+    sec.items.forEach(function(it, ii){
+      var p = si + ":" + ii;
+      h += '<div class="dish">' +
+        '<div class="ph">' + (it.img ? '<img src="' + esc(it.img) + '" onerror="this.remove()">' : '<div class="noph">🍽</div>') +
+        '<button data-photo="' + p + '">تغيير</button></div>' +
+        '<div class="dfields">' +
+        '<div class="row2"><input data-f="name" data-p="' + p + '" value="' + esc(it.name) + '" placeholder="اسم الصنف">' +
+        '<input data-f="price" data-p="' + p + '" type="number" min="0" step="0.5" value="' + it.price + '" placeholder="السعر" style="max-width:110px">' +
+        '<button class="danger" data-del="' + p + '" style="flex:0">حذف</button></div>' +
+        '<input data-f="desc" data-p="' + p + '" value="' + esc(it.desc || "") + '" placeholder="وصف قصير (اختياري)">' +
+        '<div class="durl" style="margin-top:6px"><input data-f="img" data-p="' + p + '" dir="ltr" value="' + esc(it.img || "") + '" placeholder="أو رابط صورة https://...">' +
+        '<button class="ghost" data-photo="' + p + '" style="flex:0;white-space:nowrap">رفع صورة</button></div>' +
+        '</div></div>';
+    });
+    h += '<div style="padding:10px 12px;border-top:1px solid #eef4f9"><button class="ghost" data-adddish="' + si + '">+ صنف في هذا القسم</button></div></div>';
+  });
+  $("secs").innerHTML = h || '<div class="note">لا أقسام بعد. أضف قسما جديدا للبدء.</div>';
+}
+
+function collect(){
+  document.querySelectorAll(".secName").forEach(function(el){ data.menu[+el.dataset.sec].name = el.value.trim() || "قسم"; });
+  document.querySelectorAll("[data-f]").forEach(function(el){
+    var parts = el.dataset.p.split(":"), it = data.menu[+parts[0]].items[+parts[1]];
+    var v = el.value.trim();
+    if (el.dataset.f === "price") it.price = parseFloat(v) || 0;
+    else if (el.dataset.f === "name") it.name = v || "صنف";
+    else if (el.dataset.f === "desc") it.desc = v;
+    else if (el.dataset.f === "img") it.img = v;
+  });
+  ident.name = $("fName").value.trim();
+  ident.desc = $("fDesc").value.trim();
+  ident.addr = $("fAddr").value.trim();
+  ident.currency = $("fCur").value.trim() || "درهم";
+  ident.brand = $("fBrand").value;
+  ident.wa = $("fWa").value.replace(/\D/g, "");
+  if (!ident.logo) delete ident.logo;
+}
+
+function save(){
+  collect();
+  try {
+    localStorage.setItem(LS_MENU, JSON.stringify(data));
+    localStorage.setItem(LS_ID, JSON.stringify(ident));
+    $("saveState").textContent = "حُفظ " + new Date().toLocaleTimeString("ar-MA");
+    $("saveState").className = "st";
+    toast("حُفظت التعديلات. افتح صفحة المنيو لتراها.");
+    renderHdr();
+  } catch(e){
+    $("saveState").textContent = "فشل الحفظ";
+    $("saveState").className = "st err";
+    toast("مساحة التخزين ممتلئة: قلل عدد الصور المرفوعة", true);
+  }
+}
+
+/* أحداث */
+$("pinBtn").onclick = function(){
+  if ($("pin").value === getPin()) {
+    $("gate").style.display = "none";
+    $("panel").style.display = "";
+    $("saveBar").style.display = "flex";
+    loadAll();
+  } else { $("pinErr").textContent = "رمز خاطئ"; }
+};
+$("pin").addEventListener("keydown", function(e){ if (e.key === "Enter") $("pinBtn").click(); });
+
+$("pinChBtn").onclick = function(){
+  var oldP = $("pinOld").value, n1 = $("pinNew").value, n2 = $("pinNew2").value, err = "";
+  if (oldP !== getPin()) err = "الرمز الحالي غير صحيح";
+  else if (!/^\d{4,8}$/.test(n1)) err = "الرمز الجديد يجب أن يكون من 4 إلى 8 أرقام";
+  else if (n1 !== n2) err = "التأكيد لا يطابق الرمز الجديد";
+  if (err) { $("pinChErr").textContent = err; return; }
+  localStorage.setItem(LS_PIN, n1);
+  $("pinOld").value = ""; $("pinNew").value = ""; $("pinNew2").value = "";
+  $("pinChErr").textContent = "";
+  toast("تم تغيير رمز الدخول");
+};
+
+$("tabDishes").onclick = function(){ this.classList.add("on"); $("tabIdent").classList.remove("on"); $("viewDishes").style.display = ""; $("viewIdent").style.display = "none"; };
+$("tabIdent").onclick = function(){ this.classList.add("on"); $("tabDishes").classList.remove("on"); $("viewIdent").style.display = ""; $("viewDishes").style.display = "none"; };
+
+$("saveBtn").onclick = save;
+$("fName").addEventListener("input", renderHdr);
+
+$("addSec").onclick = function(){
+  collect();
+  data.menu.push({ name: "قسم جديد", items: [] });
+  renderSecs();
+};
+
+$("resetBtn").onclick = function(){
+  if (!confirm("استعادة المنيو والهوية الأصلية؟ تفقد كل التعديلات المحلية.")) return;
+  localStorage.removeItem(LS_MENU); localStorage.removeItem(LS_ID); localStorage.removeItem(LS_PIN);
+  ident = {};
+  loadAll().then(function(){ toast("تمت الاستعادة من الخادم"); });
+};
+
+$("logoUp").onclick = function(){ $("logoFile").click(); };
+$("logoRm").onclick = function(){ delete ident.logo; renderLogo(); renderHdr(); };
+$("logoFile").addEventListener("change", function(){
+  var f = this.files[0]; if (!f) return;
+  shrink(f, 256, function(url){ ident.logo = url; renderLogo(); renderHdr(); toast("أضيف الشعار، لا تنس الحفظ"); });
+  this.value = "";
+});
+
+document.addEventListener("click", function(e){
+  var t = e.target;
+  if (t.dataset.del) {
+    if (!confirm("حذف هذا الصنف؟")) return;
+    collect();
+    var p = t.dataset.del.split(":");
+    data.menu[+p[0]].items.splice(+p[1], 1);
+    renderSecs();
+  } else if (t.dataset.delsec) {
+    if (!confirm("حذف القسم بكل أصنافه؟")) return;
+    collect();
+    data.menu.splice(+t.dataset.delsec, 1);
+    renderSecs();
+  } else if (t.dataset.adddish) {
+    collect();
+    data.menu[+t.dataset.adddish].items.push({ name: "صنف جديد", desc: "", price: 0, img: "" });
+    renderSecs();
+  } else if (t.dataset.photo) {
+    collect();
+    dishTarget = t.dataset.photo;
+    $("dishFile").click();
+  }
+});
+
+$("dishFile").addEventListener("change", function(){
+  var f = this.files[0]; if (!f || !dishTarget) return;
+  var p = dishTarget.split(":");
+  shrink(f, 640, function(url){
+    data.menu[+p[0]].items[+p[1]].img = url;
+    renderSecs();
+    toast("أضيفت الصورة، لا تنس الحفظ");
+  });
+  this.value = "";
+});
+</script>
+</body>
+</html>
