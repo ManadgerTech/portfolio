@@ -2380,8 +2380,8 @@ function draw(){
   return true;
 }
 $('gen').onclick=draw;
-$('dl').onclick=function(){ if(!lastPng&&!draw())return; var a=document.createElement('a'); a.href=lastPng; a.download='menu-qr.png'; document.body.appendChild(a); a.click(); a.remove() };
-$('pr').onclick=function(){ if(!lastPng&&!draw())return; window.print() };
+$('dl').onclick=function(){ if(!draw())return; var a=document.createElement('a'); a.href=lastPng; a.download='menu-qr.png'; document.body.appendChild(a); a.click(); a.remove() };
+$('pr').onclick=function(){ if(!draw())return; window.print() };
 $('cp').onclick=function(){ var u=norm($('url').value); if(!u){$('err').textContent='أدخل رابطا صحيحا للمنيو';return}
   function ok(){$('err').style.color='#1b8a4b';$('err').textContent='تم نسخ الرابط';setTimeout(function(){$('err').style.color='';$('err').textContent=''},2000)}
   function fb(){var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){$('err').textContent=u}t.remove()}
